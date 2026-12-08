@@ -1,0 +1,4 @@
+# Instalar na raiz deste repositório.
+-r requirements.txt
+nicegui==4.0.0
+pytest-asyncio==1.4.1.post1

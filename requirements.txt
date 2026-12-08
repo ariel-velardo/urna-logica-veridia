@@ -1,0 +1,3 @@
+# Versões da base validada; constraints também fixa transitivas.
+-c constraints.txt
+pytest==9.2.0
