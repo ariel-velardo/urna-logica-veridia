@@ -75,7 +75,7 @@ python scripts/exportar_projeto.py
 A validação local anterior aprovou **220 testes**. A
 [CI Linux](https://github.com/ariel-velardo/urna-logica-veridia/actions)
 executa a suíte, verifica dependências e faz o smoke de produção em
-Ubuntu/Python 3.11.9. Consulte a execução do commit para o resultado remoto.
+Ubuntu 24.04/Python 3.11.9. Consulte a execução do commit para o resultado remoto.
 
 ## Código e documentação
 

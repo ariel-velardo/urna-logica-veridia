@@ -293,3 +293,9 @@ operacionais e a cópia redundante do workflow, sem apagar arquivos locais.
 Nenhum código ou algoritmo foi alterado nesta etapa. Os 220 testes locais
 já aprovados serão complementados pela CI Linux do commit publicado.
 Autorização de publicação não constitui homologação humana do projeto.
+
+Na primeira execução pública, ubuntu-latest selecionou Ubuntu 26.04,
+sem distribuição de Python 3.11.9 na action. O manifesto oficial de
+versions do projeto actions/python-versions confirmou suporte no Ubuntu
+24.04; o runner foi fixado nessa versão. A correção altera apenas CI e
+documentação, preservando a versão do Python, as dependências e o jogo.

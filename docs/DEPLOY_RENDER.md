@@ -27,7 +27,7 @@ privado válido, falha antes de iniciar. Não use 000 como segredo.
 As versões comuns da base estão fixadas em requirements/constraints.
 O extra Linux do Uvicorn, uvloop 0.22.1, também está fixado; não foi executado
 em Windows. [Versão publicada no PyPI](https://pypi.org/project/uvloop/0.22.1/).
-A CI Ubuntu instala, testa e executa `python scripts/smoke_servidor.py`.
+A CI Ubuntu 24.04 instala, testa e executa `python scripts/smoke_servidor.py`.
 O smoke gera segredo efêmero e encerra só seu processo; não o revela.
 
 ## Estado e limites
