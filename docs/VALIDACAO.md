@@ -75,5 +75,8 @@ XLSX foi reaberto por leitor tipado, com 122 hyperlinks nativos, seis tabelas,
 filtros e painéis. Fórmulas e ordem OOXML passaram; soma da rubrica 120,
 com propagação para Visão geral após alteração/restauração do peso no motor
 de planilhas. Excel COM nativo retornou erro de sessão 80070520; não se
-declara homologação no Excel desktop. Verificações finais, commits e ZIP
-serão consolidados no checkpoint, sem extrapolar evidências.
+declara homologação no Excel desktop. 257 links locais foram conferidos;
+o validador é reproduzível.
+O ZIP foi reaberto, com CRC e conteúdo integral aprovados. Os commits e
+o procedimento de regeneração final estão no checkpoint. As ferramentas
+documentais e os PDFs não alteram a aplicação hospedada.

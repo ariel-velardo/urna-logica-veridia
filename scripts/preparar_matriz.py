@@ -39,7 +39,9 @@ ITENS = [
 def localizar(arquivo, simbolo):
     arvore = ast.parse((RAIZ / arquivo).read_text(encoding="utf-8-sig"))
     no = next(n for n in ast.walk(arvore) if isinstance(n, (ast.ClassDef, ast.FunctionDef)) and n.name == simbolo)
-    return no.lineno, no.end_lineno
+    classe=no.name if isinstance(no,ast.ClassDef) else next((c.name for c in ast.walk(arvore)
+        if isinstance(c,ast.ClassDef) and no in list(ast.walk(c))), '—')
+    return no.lineno, no.end_lineno, classe
 
 
 def tabela_md(nome):
@@ -50,20 +52,62 @@ def tabela_md(nome):
 
 def main():
     rastreio = []
+    estruturas = ['Vetor list e RegistroVotacao','Vetor list de registros','Vetor list','Vetor principal e auxiliar','Vetor list',
+                  'Duas AVLs por id e vetor','Fila com nós próprios','Pilha com nós próprios','Lista duplamente ligada',
+                  'Fila/Pilha/ListaLigada e AVL','Grafo e listas de adjacência','Grafo e EstadoJogo',
+                  'Tupla e frozenset','Fila e AVL','Pilha e AVL','AVL e pilha de chamadas','AVL e listas de saída',
+                  'Árvore binária de busca AVL','Nós AVL','AVL e retratos serializados','Fases, relatório e solver',
+                  'ListaLigada de histórico e conjunto de selos','SessaoJogo e estruturas existentes','Dicionários de sessões e modos']
+    algoritmos = ['— (modelo de dados)','Geração pseudoaleatória por seed','Bubble Sort','Merge Sort','Quick Sort',
+                  'Verificação de integridade e ordem','— (estrutura FIFO)','— (estrutura LIFO)','— (estrutura encadeada)',
+                  'BFS / DFS / DFS_RECURSIVA','— (representação de grafo)','Validação e transição de movimento',
+                  'Construção de chave canônica','BFS','DFS iterativa','DFS recursiva','Reconstrução por pais',
+                  'Busca e inserção AVL','Rebalanceamento LL/LR/RR/RL','Classificação por consulta AVL',
+                  'Auditoria, busca e ordenação','Despacho e progressão por objetivo','Preparação por ações e solvers',
+                  '— (gerenciamento de sessões)']
+    paginas = ['p.4–5, §5.1–5.2','p.5, §5.2','p.5, §5.2','p.5, §5.2','p.5, §5.2','p.5, §5.3–5.4',
+               'p.6–7, §6.2–6.4','p.6–7, §6.2–6.4','p.6–7, §6.2–6.4','p.7, §6.3; regras reais sem sequência fixa',
+               'p.7, §7.1','p.8–9, §7.4–7.5','p.8–9, §7.3/8.1','p.8, §7.2','p.8, §7.2',
+               'p.10–11, §9.2/10','p.8, §7.2','p.9, §8.1','p.9–10, §8.1/8.3','p.9, §8.1',
+               'p.10, §9.1','p.3–4, §3–4','Extensão solicitada pelo autor; sem exigência autônoma identificada no EP',
+               'Requisito do projeto de isolamento; não corresponde a aula específica confirmada']
+    justificativas = ['Campos frozen preservam conteúdo durante permutações de referências',
+        'Gerador isolado evita dependência do estado global de random',
+        'Troca estrita mantém empates e parada antecipada reduz trabalho em entrada ordenada',
+        'Escolha da esquerda no empate preserva estabilidade e divisão mantém O(n log n)',
+        'Hoare distribui empates e recursão no lado menor limita pilha',
+        'Índices por id detectam alteração/perda sem gabarito de ordem pré-calculado',
+        'Ponteiros início/fim permitem FIFO em O(1)',
+        'Topo encadeado permite LIFO e restauração da última ação',
+        'Anterior/próximo permitem operações constantes nas duas extremidades',
+        'Sucessores por ações reais preservam equivalência entre manual e solver',
+        'Listas por vértice adequam memória e percurso ao grafo esparso',
+        'Transições puras permitem explorar futuros sem mudar o estado original',
+        'Ordenar conjuntos elimina dependência da ordem de coleta; energia distingue recursos',
+        'Fila e marcação na entrada exploram camadas sem duplicatas pendentes',
+        'Marcação na retirada registra o pai do ramo efetivamente explorado',
+        'Casos-base explícitos permitem inspecionar recursão e retorno',
+        'Pai/ação no mesmo índice elimina estrutura paralela de reconstrução',
+        'Altura balanceada mantém busca e inserção logarítmicas',
+        'Rotações locais restauram altura sem perder a ordem de busca',
+        'Comparação da chave completa evita confundir mesma posição com mesmo estado',
+        'Reconferência atual evita aceitar só selos históricos após reinício',
+        'Centralizar concessão evita selos atribuídos diretamente pela interface',
+        'Reutilizar ações existentes prepara cenário verificável sem caminho fixo',
+        'Separar referências por modo preserva a normal e revisão invalida callbacks antigos']
     for indice, (missao, conceito, caminho, simbolo, teste, tempo, espaco, finalidade) in enumerate(ITENS, 1):
         arquivo = f"veridia/{caminho}"
-        inicio, fim = localizar(arquivo, simbolo)
-        classe = simbolo if simbolo[0].isupper() else "ver referência de APIs"
+        inicio, fim, classe = localizar(arquivo, simbolo)
         rastreio.append([f"ALG-{indice:02}", missao, conceito,
-                        conceito if any(p in conceito.lower() for p in ("fila", "pilha", "lista", "grafo", "avl", "vetor")) else "ver conceito",
-                        conceito, "Pendente: materiais de aula não acessíveis nesta rodada",
+                        estruturas[indice-1],
+                        algoritmos[indice-1], "Pendente: materiais de aula não acessíveis nesta rodada",
                         "Enunciado: conferência histórica de 06/11/2026; aulas/Cormen pendentes",
-                        "Pendente de conferência", "REQUISITOS_EP.md (páginas históricas)",
+                        "Pendente de conferência", paginas[indice-1]+' (conferência histórica em REQUISITOS_EP.md)',
                         arquivo, classe, simbolo, f"{inicio}–{fim}", f"{URL}/{arquivo}#L{inicio}-L{fim}",
-                        finalidade, finalidade, tempo, espaco, f"tests/{teste}",
+                        finalidade, justificativas[indice-1], tempo, espaco, f"tests/{teste}",
                         "Código no commit de referência e testes existentes; resultado histórico de suíte",
                         "Implementado; teste automatizado histórico; homologação pessoal pendente",
-                        "Sem nota oficial. V/E de busca representam estados/transições, não locais físicos."])
+                        "Justificativa técnica consolidada do código, sem atribuir decisão humana não comprovada. V/E de busca são estados/transições."])
     testes = []
     for p in sorted((RAIZ / "tests").glob("test_*.py")):
         arvore = ast.parse(p.read_text(encoding="utf-8-sig"))

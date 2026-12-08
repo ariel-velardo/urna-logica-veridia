@@ -15,7 +15,7 @@ de evidências/artefatos → publicação e ZIP. Arquivos e links: docs/README.m
 
 - Entradas, índice, apresentação e guia docente.
 - Matriz XLSX: seis abas, 24 conceitos, 57 requisitos e 24 arquivos de testes.
-- Seis PDFs gerados de fontes Markdown; revisão visual em andamento após
+- Seis PDFs gerados de fontes Markdown e revisados visualmente após
   ajuste de paginação para remover quebras históricas desnecessárias.
 - Relatórios técnico e IAG atualizados; atribuição de revisão humana corrigida.
 - Arquitetura, requisitos, modelagem, algoritmos, referência AST de 53 módulos,
@@ -26,12 +26,36 @@ de evidências/artefatos → publicação e ZIP. Arquivos e links: docs/README.m
 - XLSX exportado, 122 hyperlinks nativos; verificação de fórmulas e ordem
   OOXML aprovadas. Acabamento e abertura final ainda em conferência.
 
-## Em andamento e próxima tarefa concreta
+## Revisão e publicação
 
-Revisão final dos PDFs renderizados, estilos/links da matriz e links Markdown.
-Próxima tarefa: finalizar essas conferências e publicar primeiro grupo coerente.
-Depois: registrar commits, gerar pacote limpo com manifesto/hashes e conferir
-conteúdo. Atualizar este checkpoint ao concluir cada grupo.
+Conjunto documental publicado em main no commit
+8d920de69ca09d0e17181260db619707b34ebf3c, com [skip render] e [skip ci].
+Metadados GitHub confirmam o SHA, 43 arquivos no commit e nenhuma execução
+de Actions para esse commit documental. O código-base continua 5fe2d34.
+
+Revisão documental: 28 fontes Markdown e 257 links locais existentes;
+linhas de código vinculadas dentro dos arquivos; nenhum diff nos arquivos
+protegidos do jogo/testes/configurações/métricas. Fórmulas, tipos, cache,
+fontes, tabelas, hyperlinks e ordem OOXML do XLSX conferidos. Total 120,
+propagando alteração/restauração do peso para o resumo. Abertura Excel desktop
+impedida pela sessão Windows; não é declarada homologação nativa.
+
+Todos os PDFs foram renderizados. Apresentação 1 página, COMECE AQUI 1,
+guia 2, homologação 2, IAG 3 e relatório técnico 11. Cabeçalhos/rodapés,
+paginação e tabelas foram inspecionados. Não há novo teste de clique ou impressão.
+
+Pacote gerado: dist/urna-logica-veridia-entrega-academica.zip; pasta:
+dist/entrega-academica/urna-logica-veridia. Primeira conferência: 136 arquivos,
+CRC e conteúdo integral corretos. O pacote é regenerado após o commit final
+de encerramento para incluir o checkpoint atualizado. Hash final fica em
+dist/entrega-academica/ZIP_SHA256.txt, evitando autorreferência no conteúdo.
+
+Situação: produção e revisão documental concluídas. O Git registra os commits
+de publicação/encerramento; o manifesto do pacote identifica o HEAD usado.
+Não resta documento previsto por produzir nesta rodada. Próxima tarefa humana:
+revisar código/relatórios, completar referências originais e homologações.
+Para reproduzir o pacote após qualquer novo commit documental, executar
+scripts/empacotar_entrega_documental.py e conferir o manifesto SHA-256.
 
 ## Fontes e limitações
 
@@ -55,8 +79,9 @@ gerar_pdfs_documentacao.py. Apoio temporário e renderizações em dist/document
 
 ## Continuidade
 
-Último grupo finalizado: manuais de engenharia e ADRs. Fontes editáveis estão
-salvas. Leia o índice e este checkpoint; confira Git antes de continuar.
+Último grupo finalizado: entrega acadêmica e documentação de engenharia,
+publicadas. Fontes editáveis estão salvas. Leia o índice e este checkpoint;
+confira Git e manifesto antes de continuar.
 Não repetir os grupos concluídos nem a suíte sem mudança de comportamento.
 Revisão pessoal integral, curadoria de cinco interações e homologações
 HM-08 a HM-17 permanecem humanas e não bloqueiam a geração dos documentos.

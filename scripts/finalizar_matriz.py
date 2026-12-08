@@ -47,8 +47,10 @@ def main():
                     alvo=f'https://github.com/ariel-velardo/urna-logica-veridia/blob/{SHA}/{valor}'
                 if not alvo: continue
                 rid=f'rIdDoc{row}_{col}'
-                if rid in ids: continue
-                ET.SubElement(rels,f'{{{PKG}}}Relationship',Id=rid,Type=f'{REL}/hyperlink',Target=alvo,TargetMode='External')
+                if rid not in ids:
+                    ET.SubElement(rels,f'{{{PKG}}}Relationship',Id=rid,Type=f'{REL}/hyperlink',Target=alvo,TargetMode='External')
+                else:
+                    next(r for r in rels if r.get('Id')==rid).set('Target',alvo)
                 ET.SubElement(links,f'{{{NS}}}hyperlink',ref=f'{letra(col)}{row}',attrib={f'{{{REL}}}id':rid})
                 total+=1
         # OOXML: hyperlinks vem depois de dataValidations e antes de printOptions/pageMargins/drawings.

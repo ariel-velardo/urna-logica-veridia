@@ -16,6 +16,9 @@ Nenhuma dependência foi instalada e requirements/constraints não mudaram.
    disponível no ambiente de ferramentas, sem incorporá-lo ao jogo.
    O builder precisa resolver o pacote pelo ambiente Node; não instale
    dependências ou altere requirements para isso automaticamente.
+   Nesta rodada ele foi executado em cópia de apoio sob dist/documentacao,
+   com junction node_modules para o runtime fornecido; a versão publicada
+   resolve caminhos a partir da pasta scripts.
 5. `.venv/Scripts/python.exe scripts/finalizar_matriz.py` adiciona hyperlinks
    nativos OOXML. A fachada de planilhas disponível não expôs esse recurso.
 6. `python scripts/gerar_pdfs_documentacao.py` no ambiente de ferramentas

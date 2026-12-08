@@ -28,7 +28,7 @@ referem-se a esse commit. Consulte o Git para versões posteriores dos documento
 - [Testes, catálogo e defeitos históricos](TESTES_E_QUALIDADE.md).
 - [Catálogo gerado com os nomes de testes](CATALOGO_TESTES.md).
 - [Desempenho histórico](DESEMPENHO.md) e [medições preservadas](METRICAS_RODADA4.json).
-- [Homologação manual](HOMOLOGACAO_MANUAL.md).
+- [Homologação manual](HOMOLOGACAO_MANUAL.md) e [PDF](entrega/HOMOLOGACAO_MANUAL.pdf).
 - [Infraestrutura e Render](DEPLOY_RENDER.md).
 - [Manutenção e evolução](MANUTENCAO.md).
 - [Decisões arquiteturais retrospectivas](DECISOES_ARQUITETURAIS.md).

@@ -18,8 +18,9 @@ medições desta rodada. A identificação acadêmica foi fornecida pelo autor. 
 integral, as considerações pessoais e a curadoria humana permanecem pendentes.
 Não representa aprovação ou validação humana já realizada.
 
-Fonte normativa: **EP Urna Lógica.pdf**, 20 páginas, consultado em modo de
-leitura na pasta externa da disciplina. O original não foi copiado para o
+Fonte normativa: **EP Urna Lógica.pdf**, 20 páginas, conferido historicamente
+em 06/11/2026 na pasta externa da disciplina. O original não foi relido
+nesta consolidação nem copiado para o
 repositório. Sua impressão digital SHA-256 está em `REQUISITOS_EP.md`.
 
 Artefatos de apoio: `GUIA_TECNICO.md`, `REQUISITOS_EP.md`, `REGISTRO_IA.md`
@@ -63,7 +64,8 @@ posterior registra **220 testes aprovados em Windows**, CI Linux aprovada
 e aplicação hospedada, conforme seção 11. A revisão pessoal integral
 permanece pendente.
 
-O escopo desta entrega é um protótipo acadêmico local. O relatório da
+O escopo desta entrega é um protótipo acadêmico com execução local e
+hospedada. O relatório da
 partida, exportado em JSON e HTML pela Fase 5, documenta uma execução do
 jogo. Este relatório acadêmico descreve sua construção e análise técnica.
 
