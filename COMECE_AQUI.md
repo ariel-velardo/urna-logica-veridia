@@ -1,9 +1,41 @@
-# Comece aqui — Verídia
+# Comece aqui — VERÍDIA
 
-Investigue uma eleição inteiramente fictícia em cinco missões. O jogo
-demonstra estruturas de dados e algoritmos implementados à mão em Python.
+Atualização: 08/12/2026. Autor: Ariel Velardo Paternostre da Silva.
+IPT, Mestrado Profissional em Computação Aplicada, Estruturas de Dados e
+Análise de Algoritmos. Professora: Lucy Mari Tabuti.
 
-Na raiz do repositório, com Python 3.11.9, execute no PowerShell:
+## Abrir e inspecionar
+
+1. Abra o [jogo público](https://urna-logica-veridia.onrender.com).
+   No Render gratuito, a retomada inicial pode levar cerca de um minuto.
+2. **Jogar** inicia a progressão normal. **Inspeção docente**, código **000**,
+   abre laboratório separado. O código é acadêmico e público.
+3. Abra qualquer uma das cinco missões. Entrar não concede selos.
+4. **Solver e métricas** oferece triagem, mapa e três buscas. Energia 14 é
+   cenário sem solução. Na partida manual, aplique sugestões pelos controles.
+5. Na missão 5, compare **Inspecionar do zero** e **Preparar cenário
+   demonstrativo**. Execute a auditoria e confira a origem do relatório.
+6. Em **Resultados**, examine histórico e baixe JSON/HTML. Imprima o HTML pelo
+   navegador. **Voltar à partida normal** restaura o jogo preservado.
+
+Abas do mesmo navegador compartilham modo. Reabra a missão em abas antigas
+após trocar de modo. Reiniciar o servidor perde partidas em memória.
+
+## Documentos e código
+
+- [Repositório](https://github.com/ariel-velardo/urna-logica-veridia).
+- [Índice da documentação](docs/README.md) e [apresentação](docs/APRESENTACAO_AUTOR.md).
+- [Guia docente](docs/GUIA_INSPECAO_DOCENTE.md) e [PDF](docs/entrega/GUIA_INSPECAO_DOCENTE.pdf).
+- [Matriz editável de inspeção](docs/entrega/MATRIZ_INSPECAO_CODIGO.xlsx).
+  Comece na aba Visão geral e filtre Rastreabilidade por missão.
+- [Relatório técnico](docs/RELATORIO_ACADEMICO.md) e [PDF](docs/RELATORIO_ACADEMICO.pdf).
+- [Relatório de IAG](docs/RELATORIO_IAG.md) e [PDF](docs/entrega/RELATORIO_IAG.pdf).
+- [Homologação manual](docs/HOMOLOGACAO_MANUAL.md).
+- [Versão PDF deste início](docs/entrega/COMECE_AQUI.pdf).
+
+## Execução local de contingência
+
+Python 3.11.9, PowerShell, na raiz do repositório:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -12,30 +44,15 @@ python -m pip install -r requirements-interface.txt
 python -m veridia.interface.app
 ```
 
-Abra `http://127.0.0.1:8080`. Para outra porta:
+Reutilize a `.venv` existente. Abra `http://127.0.0.1:8080`. Outra porta:
 `python -m veridia.interface.app --porta 8090 --sem-navegador`.
-Instruções Linux estão no [README](README.md). Quando houver versão
-hospedada homologada, o navegador dispensará instalação local; nenhum
-link público é anunciado antes do deploy.
+Linux e testes: [README](README.md). Demonstração de terminal:
+`python -m veridia.demos.demo_fases`.
 
-## Orientação para avaliadores
+## Situação acadêmica
 
-1. **Jogar** apresenta a partida normal.
-2. **Inspeção docente**, código **000**, dá acesso imediato às cinco
-   missões em outro laboratório, preservando a partida normal.
-3. **Solver e métricas** e **Resultados** exibem execução real e histórico.
-4. Na missão 5, compare **Inspecionar do zero** com **Preparar cenário
-   demonstrativo**. A demonstração conclui predecessoras pelo motor; você
-   ainda executa a auditoria. A origem aparece também nos relatórios.
-5. **Reiniciar fase** afeta a sessão ativa. **Voltar à partida normal**
-   descarta os laboratórios e restaura sua partida.
-
-O código 000 é acadêmico e público, sem função de segurança.
-Consulte o [guia docente](docs/GUIA_INSPECAO_DOCENTE.md) para ações e código.
-Abas do mesmo navegador compartilham modo; navegadores distintos são
-isolados. Partidas são perdidas ao reiniciar o servidor.
-
-O [registro de IA](docs/REGISTRO_IA.md) está disponível publicamente.
-O relatório acadêmico original foi preservado apenas localmente. Apresentação do
-autor, reflexão pessoal e validações acadêmicas continuam pendentes de
-revisão humana; a IA não as considera concluídas automaticamente.
+Referência: `5fe2d344b3b30e80efae4f64cf1ca636e26f7221`.
+220 testes registrados em Windows e CI Linux aprovada. A revisão pessoal
+integral do código/relatório, curadoria de cinco interações de IA e
+demonstração em sala permanecem pendentes. Fontes acadêmicas não acessíveis
+nesta rodada estão identificadas para conferência.

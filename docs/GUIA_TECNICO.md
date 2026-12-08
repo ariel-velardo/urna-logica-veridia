@@ -1,6 +1,6 @@
 # Guia Técnico — VERÍDIA, O Enigma da Urna
 
-Material de estudo do projeto: o que foi implementado, como cada peça
+Referência técnica do projeto: o que foi implementado, como cada peça
 funciona, por que foi feita assim e quanto custa (complexidade).
 
 - Seções 1 a 9: fundação técnica (Rodada 1) — estruturas, ordenação, regras,
@@ -30,7 +30,7 @@ arestas (ou transições); *L* = comprimento do caminho.
                                      ▼
   jogo/regras.py  ──(sucessores, vitória)──►  busca/solver.py (BFS, DFS)
         ▲                                            │
-        └──── futuro modo manual (NiceGUI) ──────────┘ mesma lógica
+        └──── modo manual (NiceGUI)        ──────────┘ mesma lógica
 
   algoritmos/ordenacao.py ◄── RegistroVotacao (fases de auditoria de registros)
 
@@ -51,7 +51,7 @@ Princípios:
    instante (posição, pistas, portas abertas, energia).
 2. **Regras puras em um só lugar.** `jogo/regras.py` recebe um estado e
    devolve um novo estado, sem alterar o original. O solver pode então
-   "experimentar futuros" sem efeitos colaterais, e o modo manual usará
+   "experimentar futuros" sem efeitos colaterais, e o modo manual usa
    exatamente as mesmas funções.
 3. **Motor de busca genérico.** `busca/solver.py` não conhece mapas: recebe
    funções `sucessores`, `objetivo` e `chave`. Na Rodada 2 ele passou a
@@ -747,16 +747,18 @@ sessões independentes, o Resolver e o Sair. Um ponto de atenção: no NiceGUI 4
 (`should_see`) antes de clicar nele.
 
 
-## 15. Inspe??o docente e produ??o (07/12/2026)
+## 15. Inspeção docente e produção (08/12/2026)
 
-A sess?o aceita inspecao=True para liberar somente a navega??o das cinco
-fases, sem alterar objetivos ou conceder selo por acesso. O gerenciador
-associa ao navegador uma partida normal e laborat?rios de inspe??o e
-demonstra??o separados, com mem?rias por modo e revis?o para recusar
-a??es de abas antigas. A prepara??o demonstrativa em jogo/inspecao.py
-usa SessaoJogo.executar, solvers e AVL existentes, sem atribuir selos.
+SessaoJogo(inspecao=True) libera navegação das cinco fases sem conceder
+selos por acesso. GerenciadorSessoes separa normal, inspeção e demonstração,
+com memórias por modo e revisão para recusar ações de abas antigas.
+preparar_demonstracao usa ações da sessão, solvers e AVL existentes.
 
-Consultar GUIA_INSPECAO_DOCENTE.md para fluxos e DEPLOY_RENDER.md para
-vari?veis, limites, perda de estado no rein?cio e health check.
-O motor segue igual; mem?ria O(1) do Bubble descreve o n?cleo: a API
-p?blica de ordena??o copia a entrada e exige O(n) adicional.
+O guia de arquitetura consolidado está em ARQUITETURA.md; contratos
+detalhados em FUNCIONALIDADES.md e ALGORITMOS_E_ESTRUTURAS.md. A API de
+ordenação copia entrada: O(1) de espaço do Bubble descreve somente o núcleo.
+
+Código de referência: 5fe2d344b3b30e80efae4f64cf1ca636e26f7221. Registro
+atual: 220 testes locais, CI Linux aprovada e deploy relatado pelo autor.
+Consulte TESTES_E_QUALIDADE.md para proveniência e HOMOLOGACAO_MANUAL.md
+para separar resultados pessoais de testes automatizados.

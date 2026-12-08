@@ -1,5 +1,8 @@
 # Guia de inspeção docente
 
+Atualização: 08/12/2026. Aplicação: https://urna-logica-veridia.onrender.com.
+Código de referência: 5fe2d344b3b30e80efae4f64cf1ca636e26f7221.
+
 Clique em **Inspeção docente** e informe **000**, conveniência acadêmica sem
 autenticação. A faixa indica que a partida normal está preservada.
 Abrir uma missão não concede selo. Cartões e trilho dão acesso às cinco.
@@ -52,3 +55,31 @@ Teste código incorreto, cinco acessos sem selos, desfazer/reinício,
 auditoria negativa/positiva, downloads e retorno ao jogo. Confira clique
 físico no SVG, impressão e legibilidade. Testes simulados não substituem
 essas validações por avaliadores.
+
+## Roteiro detalhado e evidências de teste
+
+| Missão/acesso | Operação de inspeção | Resultado e métricas esperados | Testes associados |
+|---|---|---|---|
+| 1, /fase/1 | Selecionar Bubble/Merge/Quick, critério zona_secao_horario e executar | Ordem não decrescente e integridade; comparações, escritas e tempo. Comparar não muda o lote/resultado ativo | test_ordenacao.py, test_fase1_arquivo.py, test_interface_app.py |
+| 2, /fase/2 | Retirar da pilha vazia, guardar evidência, desfazer e pedir sugestão | Recusa vazia; pilha capacidade 2; retrato anterior restaurado; BFS calcula ações, sem aplicá-las | test_fila_pilha.py, test_lista_ligada.py, test_fase2_triagem.py |
+| 3, /fase/3 | Consultar conexões, tentar bloqueio, mover, desfazer e pedir busca | Estado sem movimento inválido; consumo e pistas coerentes; caminho/estados/fronteira/tempo do solver | test_grafo.py, test_regras.py, test_fase3_mapa.py, test_solver.py |
+| 4, /fase/4 | Comparar A/B e A/C, classificar A–H, buscar A e estado inexistente | C equivale A, F equivale D; seis estados únicos; D/G provocam rotações; altura/fatores e antes/depois reais | test_arvore_avl.py, test_fase4_cofre.py, test_interface_docente.py |
+| 5, /fase/5 | Auditar laboratório vazio, preparar demonstração e auditar | Sete verificações; inconsistências no vazio; caso preparado consistente; origem identificada e evidências ordenadas | test_fase5_auditoria.py, test_inspecao.py, test_interface_docente.py |
+| Resolver, /resolver | Selecionar desafio/algoritmo, executar e avançar passos | Uma busca por execução; passos da ordem_visita registrada; energia 14 sem solução | test_solver_recursivo.py, test_interface_app.py |
+| Resultados, /resultados | Conferir histórico, baixar JSON/HTML | Origem da sessão explícita, conteúdo do relatório e HTML imprimível | test_interface_modulos.py, test_interface_app.py |
+
+As rotas são subpáginas NiceGUI. Abrir uma rota diretamente no modo normal
+não dispensa as restrições de progressão. Para código, linhas e links
+permanentes, use [MATRIZ_INSPECAO_CODIGO.xlsx](entrega/MATRIZ_INSPECAO_CODIGO.xlsx).
+Contratos e operações completas: [FUNCIONALIDADES.md](FUNCIONALIDADES.md).
+
+## Situação da homologação
+
+O autor relatou aprovação da abertura pública, bloqueio normal, códigos
+123/000, cinco acessos, entrada direta na missão 4 e contador 0/5 em
+08/12/2026. Isso não equivale à execução completa deste roteiro.
+Registre os procedimentos ainda pendentes em
+[HOMOLOGACAO_MANUAL.md](HOMOLOGACAO_MANUAL.md). A revisão acadêmica pessoal
+e a demonstração em sala continuam pendentes.
+
+PDF para a entrega: [guia docente](entrega/GUIA_INSPECAO_DOCENTE.pdf).

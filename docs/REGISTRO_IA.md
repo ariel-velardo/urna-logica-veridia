@@ -6,7 +6,7 @@ e Codex, na rodada 4.
 Sessões: Rodada 1 (fundação técnica), Rodada 2 (motor das cinco fases) e
 Rodada 3 (interface NiceGUI), em 05/11/2026; Rodada 4 (conferência oficial
 e preparação de publicação), em 05–06/11/2026.
-Entre as rodadas, o aluno revisou o código externamente e reexecutou os 89 testes.
+Correção de atribuição (08/12/2026): o autor informou que ainda não realizou a revisão pessoal completa do código. A afirmação anterior sobre revisão externa e reexecução pessoal de 89 testes não é utilizada como evidência humana.
 
 O código foi gerado pela IA a partir de uma especificação escrita pelo
 aluno, organizada em 7 blocos. O enunciado oficial (`EP Urna Lógica.pdf`)
@@ -209,8 +209,8 @@ O ambiente local já dispunha de pypdf e pypdfium2; a geração utilizou texto
 vetorial e fontes PDF padrão, e a inspeção usou imagens renderizadas.
 O arquivo original da professora permaneceu externo, apenas lido.
 
-Prepara??o hist?rica de publica??o: nenhuma publica??o ocorreu nessa rodada.
-A configura??o atual do reposit?rio independente est? no README e no guia Render.
+Preparação histórica de publicação: nenhuma publicação ocorreu naquela
+rodada. A configuração posterior está no README e no guia Render.
 
 ## Pontos históricos que exigiam revisão humana (rodadas 1–3)
 
@@ -256,33 +256,26 @@ Ver `docs/CONTINUIDADE.md` (interface NiceGUI, menu, gravação do relatório
 e conferência com o PDF).
 
 
-## Rodada 5 ? Inspe??o docente e publica??o independente (07?08/12/2026)
+## Rodada 5 — Inspeção docente e publicação independente (07–08/12/2026)
 
-Trabalho de Codex autorizado ap?s revis?o da auditoria: compara??o objetiva
-da base com a alternativa visual, c?pia seletiva de 91 arquivos conferida
-por hash, sem incorpora??o autom?tica do redesign. Foram implementados
-laborat?rios separados, navega??o livre sem selos artificiais, demonstra??o
-por opera??es leg?timas, retorno ? partida, configura??o de produ??o,
-limites e health check sem criar sess?es.
+Codex comparou a base com a alternativa visual e preparou cópia seletiva
+conferida por hash, sem incorporar redesign automaticamente. Implementou
+laboratórios separados, navegação livre sem selos artificiais, demonstração
+por operações legítimas, retorno ao normal, configuração de produção,
+limites e health sem sessão, dentro do pedido autorizado pelo usuário.
 
-Os novos testes foram escritos antes dos comportamentos correspondentes.
-As vers?es da base foram instaladas numa nova .venv com autoriza??o do
-usu?rio. As estruturas e algoritmos pr?prios n?o foram substitu?dos.
-Os guias de in?cio, inspe??o e Render foram preparados; o relat?rio
-acad?mico e seu PDF foram preservados. Evid?ncias finais est?o em
-VALIDACAO.md. CI Linux e hospedagem p?blica n?o s?o declaradas executadas
-antes de haver evid?ncia remota.
+Os testes novos foram escritos antes dos comportamentos correspondentes.
+As versões da base foram instaladas em nova .venv com autorização naquela
+rodada. Estruturas e algoritmos próprios foram preservados. Resultado final:
+220 aprovados em 31,49 s; pip check consistente e smoke local HTTP 200.
+Controle de navegador estava indisponível; não houve inspeção física da UI
+por Codex naquela etapa. Detalhes em VALIDACAO.md.
 
-O usu?rio aprovou implementa??o e prepara??o do novo reposit?rio. Isso
-n?o representa valida??o pessoal do c?digo, jogabilidade, relat?rio ou
-considera??es acad?micas. Curadoria humana de ao menos cinco intera??es,
-matriz Excel definitiva e apresenta??o permanecem pendentes.
-
-Valida??o final desta rodada: 220 testes aprovados em 31,49 s; pip check
-sem inconsist?ncias; smoke de produ??o com HTTP 200 na raiz e /health.
-Inspe??o real de navegador n?o ocorreu por indisponibilidade do controle.
-Os arquivos e o ?ndice de origem foram conferidos por hash e preservados.
-Detalhes e revis?o p?blica pendente em VALIDACAO.md.
+O usuário autorizou implementação e preparação independente. Isso não
+representa validação pessoal integral do código, jogo ou relatório. Curadoria
+de cinco interações e revisão acadêmica permanecem humanas. Matriz e
+apresentação, antes pendentes, foram produzidas na consolidação documental
+de 08/12/2026, sem presumir sua homologação pessoal.
 
 ## Publicação independente — 08/12/2026
 
@@ -290,8 +283,8 @@ O autor autorizou a criação do repositório público, commit e push.
 Codex revisou a seleção preparada, acrescentou a identificação fornecida
 pelo autor e retirou do índice os relatórios acadêmicos originais, registros
 operacionais e a cópia redundante do workflow, sem apagar arquivos locais.
-Nenhum código ou algoritmo foi alterado nesta etapa. Os 220 testes locais
-já aprovados serão complementados pela CI Linux do commit publicado.
+Nenhum código ou algoritmo foi alterado nesta etapa. Os 220 testes locais já aprovados foram complementados pela CI Linux
+do commit publicado, concluída com sucesso conforme VALIDACAO.md.
 Autorização de publicação não constitui homologação humana do projeto.
 
 Na primeira execução pública, ubuntu-latest selecionou Ubuntu 26.04,
@@ -299,3 +292,7 @@ sem distribuição de Python 3.11.9 na action. O manifesto oficial de
 versions do projeto actions/python-versions confirmou suporte no Ubuntu
 24.04; o runner foi fixado nessa versão. A correção altera apenas CI e
 documentação, preservando a versão do Python, as dependências e o jogo.
+
+## Consolidação documental — 08/12/2026
+
+Codex consolidou documentação de engenharia, referência estática, matriz Excel e PDFs a partir do código e das evidências existentes. O relatório de IAG está em RELATORIO_IAG.md; a homologação pessoal relatada está em HOMOLOGACAO_MANUAL.md. Não houve alteração do jogo, repetição de benchmarks ou deploy. Revisão acadêmica pessoal permanece pendente.

@@ -1,5 +1,17 @@
 # Requisitos do EP × Implementação
 
+Consolidação de estado: 08/12/2026. A matriz abaixo preserva a conferência
+histórica de 06/11/2026, incluindo seus resultados de 183/184/185 testes.
+O estado posterior é **220 testes locais** (35 novos), CI do commit de
+referência aprovada e deploy relatado pelo autor. Entregáveis documentais
+foram consolidados em Markdown/PDF e matriz XLSX. Isso não conclui revisão
+acadêmica pessoal, curadoria humana ou demonstração em sala. Consulte
+[requisitos de engenharia](REQUISITOS_ENGENHARIA.md),
+[matriz editável](entrega/MATRIZ_INSPECAO_CODIGO.xlsx) e
+[homologação manual](HOMOLOGACAO_MANUAL.md) para separar essas dimensões.
+O PDF original não foi relido nesta consolidação; suas páginas abaixo
+continuam atribuídas à conferência histórica documentada.
+
 Conferência em 06/11/2026 contra **EP Urna Lógica.pdf**, 20 páginas, lido
 integralmente na pasta externa da disciplina indicada pelo aluno. O original
 não foi movido, editado nem copiado para o repositório.
